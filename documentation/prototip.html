@@ -1,0 +1,735 @@
+<title>Saldo A3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #eef2f0;
+  --surface: #ffffff;
+  --surface-2: #f6f8f7;
+  --ink: #13201a;
+  --muted: #5b6a63;
+  --line: #dbe2de;
+  --sign: #0a6a45;
+  --sign-ink: #ffffff;
+  --accent-soft: #dcefe5;
+  --fuel: #b87800;
+  --fuel-soft: #fbefd2;
+  --red-day: #b4372f;
+  --red-soft: #f8e1de;
+  --skip: #8a948f;
+  --shadow: 0 1px 2px rgba(19, 32, 26, .06), 0 8px 24px rgba(19, 32, 26, .06);
+  --scrim: rgba(10, 18, 14, .38);
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-ui: "Geist", "Segoe UI", system-ui, sans-serif;
+  --f-num: "Geist Mono", ui-monospace, "Cascadia Mono", monospace;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1210; --surface: #141c18; --surface-2: #19231e; --ink: #e4ebe7; --muted: #8e9c95; --line: #25302b;
+    --sign: #1f8a5c; --sign-ink: #ffffff; --accent-soft: #173a2a; --fuel: #e2a93a; --fuel-soft: #3a2d12;
+    --red-day: #ec7d73; --red-soft: #3d1d1a; --skip: #6f7b75;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25); --scrim: rgba(0, 0, 0, .55);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1210; --surface: #141c18; --surface-2: #19231e; --ink: #e4ebe7; --muted: #8e9c95; --line: #25302b;
+  --sign: #1f8a5c; --sign-ink: #ffffff; --accent-soft: #173a2a; --fuel: #e2a93a; --fuel-soft: #3a2d12;
+  --red-day: #ec7d73; --red-soft: #3d1d1a; --skip: #6f7b75;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25); --scrim: rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-ui); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--sign); outline-offset: 2px; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+
+.app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100%; }
+.side { position: sticky; top: env(safe-area-inset-top, 0px); height: 100vh; padding: 24px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 28px; }
+.brand { display: flex; flex-direction: column; gap: 10px; padding-inline: 8px; }
+.brand b { font: 700 22px/1 var(--f-display); letter-spacing: -.01em; }
+.sign { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; background: var(--sign); color: var(--sign-ink); border-radius: 6px; padding: 3px 9px; font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--sign-ink), 0 0 0 1.5px var(--sign); letter-spacing: .02em; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav button { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 0; background: none; border-radius: 10px; color: var(--muted); font-weight: 500; text-align: left; }
+.nav button:hover { background: var(--surface-2); color: var(--ink); }
+.nav button[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.nav svg, .tabbar svg { width: 20px; height: 20px; flex: none; }
+.side-foot { margin-top: auto; padding-inline: 8px; color: var(--muted); font-size: 12px; }
+
+.main { min-width: 0; padding-block: 20px 48px; padding-inline: clamp(16px, 4vw, 48px); }
+.wrap { max-width: 1080px; margin-inline: auto; display: flex; flex-direction: column; gap: 20px; }
+.proto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 12px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 13px; }
+.proto input { padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+.page-head h1 { margin: 0; font: 700 clamp(26px, 4vw, 34px)/1.1 var(--f-display); letter-spacing: -.02em; text-wrap: balance; }
+.page-head p { margin: 4px 0 0; color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; min-width: 0; }
+.card h2 { margin: 0 0 14px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; } .span-12 { grid-column: span 12; } .span-6 { grid-column: span 6; } .span-4 { grid-column: span 4; } .span-8 { grid-column: span 8; }
+
+.hero { position: relative; overflow: hidden; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.hero::after { content: ""; position: absolute; inset: auto -40px -60px auto; width: 260px; height: 160px; background: repeating-linear-gradient(90deg, var(--line) 0 28px, transparent 28px 48px); opacity: .55; transform: skewX(-24deg); pointer-events: none; }
+.hero .who { font-weight: 600; }
+.amount { font: 700 clamp(48px, 9vw, 76px)/.95 var(--f-display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.amount small { font-size: .45em; letter-spacing: 0; margin-left: 6px; color: var(--muted); }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 14px; }
+.pos { color: var(--ink); } .neg { color: var(--sign); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; }
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--sign); border-color: var(--sign); color: var(--sign-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { border-color: transparent; background: none; color: var(--muted); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; }
+.seg button { border: 0; background: none; padding: 7px 12px; border-radius: 9px; font-weight: 500; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.stat .v { font: 600 26px/1.1 var(--f-display); font-variant-numeric: tabular-nums; }
+.stat .l { color: var(--muted); font-size: 13px; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.wd { display: flex; flex-direction: column; gap: 6px; align-items: center; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); text-align: center; min-width: 0; }
+.wd .n { font-weight: 600; }
+.wd .d { font-size: 12px; color: var(--muted); }
+.wd.today { border-color: var(--sign); box-shadow: inset 0 0 0 1px var(--sign); }
+.pip { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.k-col .pip, .pip.k-col { background: var(--accent-soft); color: var(--sign); }
+.k-me .pip, .pip.k-me { background: var(--fuel-soft); color: var(--fuel); }
+.k-skip .pip, .pip.k-skip { background: none; color: var(--skip); border: 1px dashed var(--skip); }
+.k-holiday .pip, .pip.k-holiday { background: var(--red-soft); color: var(--red-day); }
+.k-absence .pip, .pip.k-absence { background: repeating-linear-gradient(135deg, var(--line) 0 4px, transparent 4px 8px); color: var(--muted); }
+.k-none .pip, .k-before .pip { background: none; color: transparent; }
+
+.bars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; align-items: end; height: 200px; padding-top: 18px; }
+.bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: 100%; min-width: 0; }
+.bar .stack { width: 100%; max-width: 46px; display: flex; flex-direction: column-reverse; border-radius: 8px; overflow: hidden; }
+.bar .done { background: var(--sign); }
+.bar .proj { background: repeating-linear-gradient(135deg, var(--accent-soft) 0 5px, transparent 5px 9px); border: 1px solid var(--sign); border-bottom: 0; border-radius: 8px 8px 0 0; }
+.bar .stack:not(:has(.done)) .proj { border-bottom: 1px solid var(--sign); border-radius: 8px; }
+.bar .lbl { font-size: 12px; color: var(--muted); }
+.bar .val { font-size: 12px; font-weight: 500; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+.price { display: flex; flex-direction: column; gap: 14px; }
+.price .big { font: 700 40px/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.price .big small { font: 500 15px var(--f-ui); color: var(--muted); margin-left: 4px; }
+.note { padding: 12px 14px; border-radius: 12px; background: var(--fuel-soft); display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.note.info { background: var(--surface-2); border: 1px solid var(--line); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cal-head h2 { margin: 0; font: 700 22px var(--f-display); text-transform: none; letter-spacing: -.01em; color: var(--ink); }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+.cal .dh { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; padding-bottom: 4px; }
+.cell { position: relative; min-height: 92px; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 4px; text-align: left; min-width: 0; transition: transform .15s ease, box-shadow .15s ease; }
+.cell:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.cell.out { visibility: hidden; }
+.cell .dn { font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 4px; }
+.cell .tag { font-size: 12px; line-height: 1.25; color: var(--muted); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cell .amt { margin-top: auto; font-size: 12px; font-family: var(--f-num); }
+.cell.k-col { background: var(--accent-soft); border-color: transparent; }
+.cell.k-col .tag { color: var(--sign); }
+.cell.k-me { background: var(--fuel-soft); border-color: transparent; }
+.cell.k-me .tag { color: var(--fuel); }
+.cell.k-holiday .dn, .cell.k-holiday .tag { color: var(--red-day); }
+.cell.k-skip .tag { text-decoration: line-through; }
+.cell.k-absence { background: repeating-linear-gradient(135deg, var(--surface) 0 7px, var(--surface-2) 7px 14px); }
+.cell.k-before, .cell.weekend.k-none { background: var(--surface-2); color: var(--muted); }
+.cell.future.k-col, .cell.future.k-me { background: var(--surface); border: 1.5px dashed var(--sign); }
+.cell.future.k-me { border-color: var(--fuel); }
+.cell.today { box-shadow: 0 0 0 2px var(--ink); }
+.cell .lock { width: 13px; height: 13px; color: var(--muted); }
+.cell .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fuel); }
+
+.drawer-scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 40; animation: fade .18s ease; }
+.drawer { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--surface); border-left: 1px solid var(--line); padding: calc(20px + env(safe-area-inset-top, 0px)) 22px calc(20px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; display: flex; flex-direction: column; gap: 18px; animation: slide .22s cubic-bezier(.2, .8, .2, 1); }
+.drawer h3 { margin: 0; font: 700 24px/1.15 var(--f-display); letter-spacing: -.01em; }
+.opts { display: grid; gap: 8px; }
+.opt { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-align: left; }
+.opt[aria-pressed="true"] { border-color: var(--sign); box-shadow: inset 0 0 0 1px var(--sign); background: var(--surface-2); }
+.opt .t { font-weight: 600; } .opt .s { font-size: 13px; color: var(--muted); }
+.calc { width: 100%; border-collapse: collapse; font-size: 14px; }
+.calc td { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.calc td:last-child { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.calc tr.total td { border-bottom: 0; font-weight: 600; padding-top: 10px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.field input, .field select { padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; align-items: end; }
+
+.list { display: flex; flex-direction: column; }
+.li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.li:last-child { border-bottom: 0; }
+.li .r { text-align: right; }
+.chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+.chip.ok { background: var(--accent-soft); border-color: transparent; color: var(--sign); }
+.table-wrap { overflow-x: auto; }
+table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.t th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); }
+table.t td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.t td.n, table.t th.n { text-align: right; font-family: var(--f-num); }
+
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.tl { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.tl .rail { position: relative; height: 100%; min-height: 52px; }
+.tl .rail::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.tl .rail::after { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--sign); }
+.tl.first .rail::after { background: var(--sign); }
+
+.tabbar { display: none; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 60; animation: fade .2s ease; box-shadow: var(--shadow); }
+
+@keyframes slide { from { transform: translateX(24px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes up { from { transform: translateY(24px); opacity: 0; } }
+
+@media (max-width: 900px) {
+  .span-7, .span-5, .span-6, .span-4, .span-8 { grid-column: span 12; }
+}
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { display: none; }
+  .main { padding-block: 14px 110px; }
+  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: 11px; font-weight: 500; color: var(--muted); border-radius: 10px; }
+  .tabbar button[aria-current="page"] { color: var(--sign); }
+  .drawer { top: auto; left: 0; width: 100%; max-height: 88vh; border-left: 0; border-top: 1px solid var(--line); border-radius: 20px 20px 0 0; animation: up .24s cubic-bezier(.2, .8, .2, 1); }
+  .cal { gap: 4px; }
+  .cell { min-height: 58px; padding: 6px 5px; border-radius: 9px; }
+  .cell .tag { display: none; }
+  .cell .amt { font-size: 10px; }
+  .week { gap: 4px; }
+  .wd { padding: 8px 2px; }
+  .hero { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <b>Saldo</b>
+      <span class="sign">A3 Ivanić-Grad - Zagreb istok</span>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">Prototip. Podaci su primjer i ostaju samo u ovom pregledniku.</div>
+  </aside>
+  <main class="main"><div class="wrap" id="main"></div></main>
+  <nav class="tabbar" id="tabbar"></nav>
+  <div id="layer"></div>
+</div>
+
+<script>
+const ICONS = {
+  pregled: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
+  kalendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  cijene: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6 8h6"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>',
+  poravnanja: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>',
+  lock: '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+};
+const PAGES = [['pregled', 'Pregled'], ['kalendar', 'Kalendar'], ['cijene', 'Cijene'], ['poravnanja', 'Poravnanja']];
+const MONTHS = ['siječanj', 'veljača', 'ožujak', 'travanj', 'svibanj', 'lipanj', 'srpanj', 'kolovoz', 'rujan', 'listopad', 'studeni', 'prosinac'];
+const MONTHS_GEN = ['siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', 'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenoga', 'prosinca'];
+const DOW_SHORT = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'];
+const DOW_LONG = ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota'];
+const ABSENCE_TYPES = { godisnji: 'Godišnji', bolovanje: 'Bolovanje', doma: 'Rad od kuće', ostalo: 'Ostalo' };
+
+const pad = n => String(n).padStart(2, '0');
+const D = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const iso = d => d.toISOString().slice(0, 10);
+const add = (s, n) => { const d = D(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+const dow = s => D(s).getUTCDay();
+const ym = s => s.slice(0, 7);
+const endOfMonth = s => { const d = D(s); return iso(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0))); };
+const fDate = s => { const d = D(s); return `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}.`; };
+const fDay = s => { const d = D(s); return `${DOW_LONG[d.getUTCDay()]}, ${d.getUTCDate()}. ${MONTHS_GEN[d.getUTCMonth()]}`; };
+const r = (x, p) => Math.sign(x) * Math.round(Math.abs(x) * p + 1e-9) / p;
+const r2 = x => r(x, 100);
+const r6 = x => r(x, 1e6);
+const eurFmt = new Intl.NumberFormat('hr-HR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const eur = x => `${eurFmt.format(r2(x))} €`;
+const signed = x => (r2(x) > 0 ? '+' : r2(x) < 0 ? '−' : '') + eur(Math.abs(x));
+const dec = (x, n = 3) => new Intl.NumberFormat('hr-HR', { minimumFractionDigits: n, maximumFractionDigits: n }).format(x);
+const parseNum = v => Number(String(v).replace(/\s/g, '').replace(',', '.'));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+function easter(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+    g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+    l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+    month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${y}-${pad(month)}-${pad(day)}`;
+}
+const holidayCache = {};
+function holidays(y) {
+  if (holidayCache[y]) return holidayCache[y];
+  const e = easter(y);
+  const h = {
+    [`${y}-01-01`]: 'Nova godina', [`${y}-01-06`]: 'Bogojavljenje', [e]: 'Uskrs', [add(e, 1)]: 'Uskrsni ponedjeljak',
+    [`${y}-05-01`]: 'Praznik rada', [`${y}-05-30`]: 'Dan državnosti', [add(e, 60)]: 'Tijelovo',
+    [`${y}-06-22`]: 'Dan antifašističke borbe', [`${y}-08-05`]: 'Dan pobjede i domovinske zahvalnosti',
+    [`${y}-08-15`]: 'Velika Gospa', [`${y}-11-01`]: 'Svi sveti', [`${y}-11-18`]: 'Dan sjećanja na žrtve Domovinskog rata',
+    [`${y}-12-25`]: 'Božić', [`${y}-12-26`]: 'Sveti Stjepan'
+  };
+  return holidayCache[y] = h;
+}
+const holidayName = s => holidays(+s.slice(0, 4))[s];
+
+const SEED = () => ({
+  today: '2026-10-13',
+  start: '2026-10-13',
+  schedule: [1, 2, 4],
+  km: 75,
+  tollBase: 1.70,
+  cars: {
+    col: { name: 'Škoda Octavia 2.0 TDI', owner: 'Kolega', cons: 3.8, prepaid: true },
+    me: { name: 'Audi A4 2.0 TDI', owner: 'Ja', cons: 5.0, prepaid: false }
+  },
+  fuel: [{ from: '2026-10-06', price: 1.84, src: 'Gorivo.hr, ručno' }],
+  suggestion: { price: 1.72, src: 'Ministarstvo gospodarstva, postaje u Ivanić-Gradu', checked: '2026-10-13' },
+  entries: { '2026-10-20': { status: 'ja' }, '2026-10-29': { status: 'nismo' }, '2026-11-05': { status: 'popodne' } },
+  absences: [{ from: '2026-12-28', to: '2026-12-31', type: 'godisnji', who: 'Ja' }],
+  settlements: []
+});
+
+let S;
+try { S = JSON.parse(localStorage.getItem('saldo-proto')) || SEED(); } catch { S = SEED(); }
+const ui = { page: 'pregled', month: S.today.slice(0, 7), open: null, draft: null, settle: false, toast: null };
+try { const p = location.hash.slice(1); if (PAGES.some(([k]) => k === p)) ui.page = p; } catch {}
+const save = () => { try { localStorage.setItem('saldo-proto', JSON.stringify(S)); } catch {} };
+
+function fuelPrice(s) {
+  return [...S.fuel].sort((a, b) => a.from < b.from ? -1 : 1).filter(f => f.from <= s).at(-1) || S.fuel[0];
+}
+function encDiscount(car, s) {
+  const m = +s.slice(5, 7);
+  return car.prepaid && (m >= 11 || m <= 3) ? 0.3348 : 0.2174;
+}
+function tripFrom(status, encBy) {
+  if (status === 'nismo') return null;
+  return { driver: status === 'ja' ? 'me' : 'col', dir: status === 'jutro' ? 'am' : status === 'popodne' ? 'pm' : 'both', encBy: encBy || 'vozac' };
+}
+function tripCost(s, trip) {
+  const car = S.cars[trip.driver];
+  const km = trip.dir === 'both' ? S.km : S.km / 2;
+  const liters = r6(km * car.cons / 100);
+  const fp = fuelPrice(s);
+  const fuel = r6(liters * fp.price);
+  const disc = encDiscount(car, s);
+  const pass = r2(S.tollBase * (1 - disc));
+  const passes = trip.dir === 'both' ? 2 : 1;
+  const toll = r2(pass * passes);
+  const total = r6(fuel + toll);
+  const share = r6(total / 2);
+  const encPayer = trip.encBy === 'vozac' ? trip.driver : trip.encBy;
+  const paidByMe = (trip.driver === 'me' ? fuel : 0) + (encPayer === 'me' ? toll : 0);
+  return { km, liters, fp, fuel, disc, pass, passes, toll, total, share, paidByMe, net: r6(share - paidByMe) };
+}
+const lastSettlement = () => S.settlements.at(-1);
+function frozenLine(s) {
+  for (const st of S.settlements) { const l = st.lines.find(x => x.date === s); if (l) return l; }
+  return null;
+}
+function dayInfo(s) {
+  const e = S.entries[s];
+  const abs = S.absences.find(a => s >= a.from && s <= a.to);
+  const hol = holidayName(s);
+  const sched = S.schedule.includes(dow(s));
+  const last = lastSettlement();
+  const locked = !!last && s <= last.cutoff && s >= S.start;
+  const future = s > S.today;
+  let kind = 'none', label = '', trip = null;
+  if (s < S.start) kind = 'before';
+  else if (e) {
+    trip = tripFrom(e.status, e.encBy);
+    if (!trip) { kind = 'skip'; label = 'Nismo išli'; }
+    else {
+      kind = trip.driver === 'me' ? 'me' : 'col';
+      label = trip.driver === 'me' ? 'Vozim ja' : trip.dir === 'am' ? 'Samo u Zagreb' : trip.dir === 'pm' ? 'Samo iz Zagreba' : 'Vozi kolega';
+    }
+  }
+  else if (abs) { kind = 'absence'; label = ABSENCE_TYPES[abs.type]; }
+  else if (hol) { kind = 'holiday'; label = hol; }
+  else if (sched) { kind = 'col'; label = 'Vozi kolega'; trip = { driver: 'col', dir: 'both', encBy: 'vozac' }; }
+  let cost = trip ? tripCost(s, trip) : null;
+  if (locked) { const l = frozenLine(s); cost = l ? { ...cost, net: l.net, total: l.total } : null; }
+  return { s, kind, label, trip, cost, hol, abs, entry: e, sched, locked, future, warn: e && trip && (abs || hol) };
+}
+function openBalance() {
+  const last = lastSettlement();
+  let sum = last ? last.carry : 0;
+  for (let s = last ? add(last.cutoff, 1) : S.start; s <= S.today; s = add(s, 1)) {
+    const i = dayInfo(s); if (i.cost) sum += i.cost.net;
+  }
+  return r2(sum);
+}
+function openTrips() {
+  const last = lastSettlement(); const out = [];
+  for (let s = last ? add(last.cutoff, 1) : S.start; s <= S.today; s = add(s, 1)) { const i = dayInfo(s); if (i.cost) out.push(i); }
+  return out;
+}
+function projection() {
+  let sum = 0, n = 0;
+  for (let s = add(S.today, 1), end = endOfMonth(S.today); s <= end; s = add(s, 1)) { const i = dayInfo(s); if (i.cost) { sum += i.cost.net; n++; } }
+  return { sum: r2(sum), n };
+}
+function monthTotals(firstYm, count) {
+  const res = []; let d = D(firstYm + '-01');
+  for (let k = 0; k < count; k++) {
+    const y = d.getUTCFullYear(), m = d.getUTCMonth();
+    let done = 0, proj = 0;
+    for (let s = iso(new Date(Date.UTC(y, m, 1))), end = endOfMonth(s); s <= end; s = add(s, 1)) {
+      const i = dayInfo(s); if (!i.cost) continue;
+      if (s <= S.today) done += i.cost.net; else proj += i.cost.net;
+    }
+    res.push({ m, y, done: r2(done), proj: r2(proj) });
+    d = new Date(Date.UTC(y, m + 1, 1));
+  }
+  return res;
+}
+
+function navHtml(compact) {
+  return PAGES.map(([k, l]) => `<button data-go="${k}" ${ui.page === k ? 'aria-current="page"' : ''}>${ICONS[k]}<span>${l}</span></button>`).join('');
+}
+function protoBar() {
+  return `<div class="proto"><span>Prototip s primjerom podataka. Simuliraj današnji datum:</span>
+    <input type="date" id="sim-today" value="${S.today}" min="${S.start}" max="2027-06-30">
+    <button class="btn ghost small" data-act="reset">Vrati primjer</button></div>`;
+}
+function head(title, sub, right = '') {
+  return `<div class="page-head"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${right}</div>`;
+}
+
+function pagePregled() {
+  const bal = openBalance();
+  const last = lastSettlement();
+  const trips = openTrips();
+  const proj = projection();
+  const t = dayInfo(S.today);
+  const fp = fuelPrice(S.today);
+  const months = monthTotals(S.today.slice(0, 7), 6);
+  const max = Math.max(1, ...months.map(m => m.done + m.proj));
+  const who = bal > 0 ? 'Duguješ kolegi' : bal < 0 ? 'Kolega duguje tebi' : 'Poravnato';
+  const nCol = trips.filter(i => i.trip && i.trip.driver === 'col').length, nMe = trips.length - nCol;
+  const todayStatus = t.entry ? t.entry.status : (t.trip ? 'kolega' : 'nismo');
+  const weekStart = add(S.today, -((dow(S.today) + 6) % 7));
+  const week = Array.from({ length: 7 }, (_, k) => dayInfo(add(weekStart, k)));
+  const diff = S.suggestion ? (S.suggestion.price - fp.price) / fp.price * 100 : 0;
+
+  return `${protoBar()}
+  ${head('Pregled', fDay(S.today).replace(/^./, c => c.toUpperCase()))}
+  <div class="grid">
+    <section class="card hero span-7" aria-label="Otvoreni saldo">
+      <div class="row" style="justify-content:space-between"><span class="who">${who}</span><span class="muted small">od ${fDate(last ? add(last.cutoff, 1) : S.start)}</span></div>
+      <div class="amount ${bal < 0 ? 'neg' : 'pos'}">${eurFmt.format(Math.abs(bal))}<small>€</small></div>
+      <div class="meta"><span class="num">${trips.length} vožnji</span><span>${nCol} kolega, ${nMe} ja</span>${last ? `<span>zadnja uplata ${fDate(last.paidOn)}</span>` : '<span>još nema uplata</span>'}</div>
+      <div class="row">
+        <button class="btn primary" data-act="settle" ${trips.length || (last && last.carry) ? '' : 'disabled'}>Poravnaj</button>
+        <button class="btn" data-open="${S.today}">Uredi danas</button>
+      </div>
+    </section>
+    <section class="card span-5">
+      <h2>Danas, ${DOW_SHORT[dow(S.today)]} ${fDate(S.today)}</h2>
+      ${t.locked ? `<p class="muted">Dan je zaključan poravnanjem.</p>` : `
+      <div class="seg" role="group" aria-label="Što je bilo danas">
+        ${[['kolega', 'Kolega vozi'], ['ja', 'Vozim ja'], ['nismo', 'Nismo išli']].map(([k, l]) => `<button data-today="${k}" aria-pressed="${todayStatus === k || (k === 'kolega' && ['jutro', 'popodne'].includes(todayStatus))}">${l}</button>`).join('')}
+      </div>`}
+      <div class="stats" style="margin-top:18px">
+        <div class="stat"><span class="v num">${t.cost ? signed(t.cost.net) : '0,00 €'}</span><span class="l">tvoj neto za danas</span></div>
+        <div class="stat"><span class="v num">${signed(proj.sum)}</span><span class="l">projekcija do kraja mjeseca, ${proj.n} dana</span></div>
+      </div>
+      <p class="muted small" style="margin:14px 0 0">${t.hol ? `Blagdan: ${esc(t.hol)}. ` : ''}${t.label && !t.cost ? esc(t.label) + '. ' : ''}Plus znači da ti duguješ, minus da tebi duguju.</p>
+    </section>
+
+    <section class="card span-12">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Ovaj tjedan</h2><button class="btn ghost small" data-go="kalendar">Kalendar</button></div>
+      <div class="week">${week.map(i => `
+        <button class="wd k-${i.kind}${i.s === S.today ? ' today' : ''}" data-open="${i.s}" aria-label="${fDay(i.s)}: ${esc(i.label || 'bez vožnje')}">
+          <span class="d">${DOW_SHORT[dow(i.s)]}</span><span class="n">${D(i.s).getUTCDate()}</span>
+          <span class="pip">${i.kind === 'col' ? 'K' : i.kind === 'me' ? 'J' : i.kind === 'skip' ? '–' : i.kind === 'holiday' ? 'B' : i.kind === 'absence' ? '' : ''}</span>
+          <span class="d num">${i.cost ? signed(i.cost.net) : '&nbsp;'}</span>
+        </button>`).join('')}</div>
+    </section>
+
+    <section class="card span-8">
+      <h2>Tvoj udio po mjesecima</h2>
+      <div class="bars" role="img" aria-label="Obračunati i projicirani udio po mjesecima">${months.map(m => {
+        const total = m.done + m.proj;
+        return `<div class="bar"><span class="val num">${eur(total)}</span>
+          <div class="stack" style="height:${Math.max(4, total / max * 140)}px">
+            ${m.done ? `<div class="done" style="flex:${m.done}"></div>` : ''}${m.proj ? `<div class="proj" style="flex:${m.proj}"></div>` : ''}
+          </div><span class="lbl">${MONTHS[m.m].slice(0, 3)}</span></div>`;
+      }).join('')}</div>
+      <div class="legend" style="margin-top:12px"><span><i class="sw" style="background:var(--sign)"></i>obračunato</span><span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--accent-soft) 0 3px,transparent 3px 6px);border:1px solid var(--sign)"></i>projekcija po rasporedu</span><span>od studenog vrijedi sezonski ENC</span></div>
+    </section>
+
+    <section class="card span-4 price">
+      <h2 style="margin:0">Eurodizel</h2>
+      <div class="big num">${dec(fp.price, 2)}<small>€/L</small></div>
+      <div class="muted small">vrijedi od ${fDate(fp.from)} · ${esc(fp.src)}</div>
+      ${S.suggestion ? `<div class="note">
+        <div><b class="num">${dec(S.suggestion.price, 2)} €/L</b> predlaže ${esc(S.suggestion.src)} <span class="num">(${diff > 0 ? '+' : ''}${dec(diff, 1)} %)</span>.</div>
+        <div class="muted small">Provjereno ${fDate(S.suggestion.checked)}. Razlika je veća od 5 %, pa treba potvrdu.</div>
+        <div class="row"><button class="btn primary" data-act="accept">Primijeni od danas</button><button class="btn" data-act="reject">Odbaci</button></div>
+      </div>` : `<div class="note info"><span class="small">Nema novih prijedloga. Zadnja provjera ${fDate(S.today)}.</span></div>`}
+    </section>
+  </div>`;
+}
+
+function pageKalendar() {
+  const [y, m] = ui.month.split('-').map(Number);
+  const first = `${y}-${pad(m)}-01`, end = endOfMonth(first);
+  const lead = (dow(first) + 6) % 7;
+  const cells = [];
+  for (let k = 0; k < lead; k++) cells.push('<div class="cell out" aria-hidden="true"></div>');
+  let monthNet = 0, n = 0;
+  for (let s = first; s <= end; s = add(s, 1)) {
+    const i = dayInfo(s);
+    if (i.cost) { monthNet += i.cost.net; n++; }
+    const we = [0, 6].includes(dow(s));
+    cells.push(`<button class="cell k-${i.kind}${i.future ? ' future' : ''}${s === S.today ? ' today' : ''}${we ? ' weekend' : ''}" data-open="${s}" aria-label="${fDay(s)}: ${esc(i.label || 'bez vožnje')}">
+      <span class="dn"><span>${D(s).getUTCDate()}</span>${i.locked ? ICONS.lock : i.warn || (i.entry && !i.sched && i.trip) ? '<span class="dot" title="Izvan rasporeda"></span>' : ''}</span>
+      <span class="tag">${esc(i.label)}</span>
+      <span class="amt">${i.cost ? signed(i.cost.net) : ''}</span>
+    </button>`);
+  }
+  return `${protoBar()}
+  ${head('Kalendar', 'Dani iz rasporeda računaju se sami. Klikni dan da uneseš odstupanje.')}
+  <section class="card">
+    <div class="cal-head">
+      <div class="row"><button class="btn" data-month="-1" aria-label="Prethodni mjesec">‹</button><h2>${MONTHS[m - 1][0].toUpperCase() + MONTHS[m - 1].slice(1)} ${y}.</h2><button class="btn" data-month="1" aria-label="Sljedeći mjesec">›</button></div>
+      <div class="muted"><span class="num">${n}</span> vožnji · tvoj udio <b class="num">${signed(monthNet)}</b></div>
+    </div>
+    <div class="cal">${['pon', 'uto', 'sri', 'čet', 'pet', 'sub', 'ned'].map(d => `<div class="dh">${d}</div>`).join('')}${cells.join('')}</div>
+    <div class="legend" style="margin-top:16px">
+      <span><span class="pip k-col" style="width:14px;height:14px"></span>vozi kolega</span>
+      <span><span class="pip k-me" style="width:14px;height:14px"></span>vozim ja</span>
+      <span><span class="pip k-skip" style="width:14px;height:14px"></span>nismo išli</span>
+      <span><span class="pip k-holiday" style="width:14px;height:14px"></span>blagdan</span>
+      <span><span class="pip k-absence" style="width:14px;height:14px"></span>odsutnost</span>
+      <span><i class="sw" style="border:1.5px dashed var(--sign)"></i>buduće, projekcija</span>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Odsutnosti</h2>
+    <div class="list">${S.absences.length ? S.absences.map((a, k) => `<div class="li"><div><b>${ABSENCE_TYPES[a.type]}</b> <span class="muted">· ${esc(a.who)}</span><div class="muted small">${fDate(a.from)} - ${fDate(a.to)}</div></div><button class="btn ghost" data-del-abs="${k}">Ukloni</button></div>`).join('') : '<p class="muted">Nema unesenih odsutnosti.</p>'}</div>
+    <form class="fields" id="abs-form" style="margin-top:14px">
+      <label class="field">Od<input type="date" id="abs-from" required min="${S.start}"></label>
+      <label class="field">Do<input type="date" id="abs-to" required min="${S.start}"></label>
+      <label class="field">Vrsta<select id="abs-type">${Object.entries(ABSENCE_TYPES).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
+      <label class="field">Tko<select id="abs-who"><option>Ja</option><option>Kolega</option></select></label>
+      <button class="btn primary" type="submit">Dodaj odsutnost</button>
+    </form>
+  </section>`;
+}
+
+function pageCijene() {
+  const fuel = [...S.fuel].sort((a, b) => a.from < b.from ? 1 : -1);
+  const col = S.cars.col, me = S.cars.me;
+  const passRow = (car, s) => { const d = encDiscount(car, s); return `${dec(d * 100, 2)} %</td><td class="n">${eur(r2(S.tollBase * (1 - d)))}`; };
+  return `${protoBar()}
+  ${head('Cijene', 'Nova cijena mijenja samo nezaključane dane od svog datuma.')}
+  <div class="grid">
+    <section class="card span-6">
+      <h2>Eurodizel</h2>
+      <div class="timeline">${fuel.map((f, k) => `<div class="tl${k === 0 ? ' first' : ''}"><span class="rail"></span><div><b class="num">${dec(f.price, 2)} €/L</b><div class="muted small">${esc(f.src)}</div></div><div class="muted small num" style="text-align:right">od ${fDate(f.from)}${S.fuel.length > 1 ? `<br><button class="btn ghost small" data-del-fuel="${S.fuel.indexOf(f)}" style="padding:2px 0">Ukloni</button>` : ''}</div></div>`).join('')}</div>
+      <form class="fields" id="fuel-form" style="margin-top:14px">
+        <label class="field">Vrijedi od<input type="date" id="fuel-from" value="${S.today}" min="${S.start}" required></label>
+        <label class="field">Cijena, €/L<input id="fuel-price" inputmode="decimal" placeholder="1,84" required></label>
+        <button class="btn primary" type="submit">Dodaj cijenu</button>
+      </form>
+      <div class="note info" style="margin-top:14px">
+        <b class="small">Automatska provjera</b>
+        <span class="small muted">Svako jutro aplikacija dohvati cijene s tražilice Ministarstva gospodarstva za postaje u Ivanić-Gradu. Ako se cijena promijeni, dobiješ prijedlog. Male promjene mogu se primijeniti same.</span>
+        <div class="seg" role="group" aria-label="Način rada"><button aria-pressed="true">Pitaj me</button><button aria-pressed="false">Sam primijeni do 10 %</button></div>
+      </div>
+    </section>
+    <section class="card span-6">
+      <h2>Vozila</h2>
+      <div class="list">${[['col', col], ['me', me]].map(([k, c]) => `<div class="li"><div><b>${esc(c.name)}</b><div class="muted small">${esc(c.owner)} · dizel · ENC ${c.prepaid ? 'prepaid' : 'standardni'}</div></div>
+        <label class="field r" style="width:120px">L/100 km<input id="cons-${k}" inputmode="decimal" value="${dec(c.cons, 1)}"></label></div>`).join('')}</div>
+      <p class="muted small" style="margin:10px 0 0">Potrošnja obaju auta je procjena dok se ne očita s putnog računala.</p>
+      <h2 style="margin-top:24px">ENC po prolasku, osnovica ${eur(S.tollBase)}</h2>
+      <div class="table-wrap"><table class="t"><thead><tr><th>Razdoblje</th><th>Uređaj</th><th class="n">Popust</th><th class="n">Prolaz</th></tr></thead><tbody>
+        <tr><td>1. 4. - 31. 10.</td><td>Kolega, prepaid</td><td class="n">${passRow(col, '2026-10-13')}</td></tr>
+        <tr><td>1. 11. - 31. 3.</td><td>Kolega, prepaid</td><td class="n">${passRow(col, '2026-11-13')}</td></tr>
+        <tr><td>Cijela godina</td><td>Ja, standardni</td><td class="n">${passRow(me, '2026-11-13')}</td></tr>
+      </tbody></table></div>
+    </section>
+  </div>`;
+}
+
+function pagePoravnanja() {
+  const bal = openBalance();
+  const trips = openTrips();
+  const last = lastSettlement();
+  return `${protoBar()}
+  ${head('Poravnanja', 'Uplata zaključa sve dane do datuma presjeka. Zaključani dani se više ne mijenjaju.', `<button class="btn primary" data-act="settle" ${trips.length || (last && last.carry) ? '' : 'disabled'}>Poravnaj ${eur(Math.abs(bal))}</button>`)}
+  <section class="card">
+    <h2>Otvoreno</h2>
+    ${trips.length ? `<div class="table-wrap"><table class="t"><thead><tr><th>Datum</th><th>Vožnja</th><th class="n">Trošak</th><th class="n">Tvoj neto</th></tr></thead><tbody>
+      ${last && last.carry ? `<tr><td>${fDate(last.cutoff)}</td><td class="muted">Ostatak iz zadnjeg poravnanja</td><td class="n"></td><td class="n">${signed(last.carry)}</td></tr>` : ''}
+      ${trips.map(i => `<tr><td>${fDate(i.s)}</td><td>${esc(i.label)}</td><td class="n">${eur(i.cost.total)}</td><td class="n">${signed(i.cost.net)}</td></tr>`).join('')}
+      <tr><td colspan="3"><b>Ukupno</b></td><td class="n"><b>${signed(bal)}</b></td></tr>
+    </tbody></table></div>` : `<p class="muted">Nema otvorenih vožnji. Sljedeći dan iz rasporeda pojavit će se ovdje kad prođe.</p>`}
+  </section>
+  <section class="card">
+    <h2>Povijest</h2>
+    <div class="list">${S.settlements.length ? [...S.settlements].reverse().map((st, k) => `<div class="li"><div><b>${st.payer === 'me' ? 'Platio sam kolegi' : 'Kolega platio meni'} ${eur(st.paid)}</b><div class="muted small">${fDate(st.paidOn)} · zaključano do ${fDate(st.cutoff)} · ${st.lines.length} vožnji${st.carry ? ` · ostatak ${signed(st.carry)}` : ''}</div></div>${k === 0 ? '<button class="btn ghost" data-act="undo">Poništi</button>' : '<span class="chip ok">zaključano</span>'}</div>`).join('') : '<p class="muted">Još nema poravnanja.</p>'}</div>
+  </section>`;
+}
+
+const OPTIONS = [
+  ['kolega', 'Vozi kolega', 'Povratno, Octavia, plaća kolega'],
+  ['ja', 'Vozim ja', 'Povratno, Audi, plaćam ja'],
+  ['jutro', 'Samo u Zagreb', 'Kolega vozi jedan smjer'],
+  ['popodne', 'Samo iz Zagreba', 'Kolega vozi jedan smjer'],
+  ['nismo', 'Nismo išli zajedno', 'Bez troška']
+];
+function defaultStatus(s) { const i = dayInfo(s); return i.entry ? i.entry.status : i.trip ? 'kolega' : 'nismo'; }
+
+function drawerHtml() {
+  const s = ui.open; const i = dayInfo(s);
+  const d = ui.draft;
+  const trip = tripFrom(d.status, d.encBy);
+  const c = i.locked ? i.cost : trip ? tripCost(s, trip) : null;
+  const deflt = i.abs ? `odsutnost (${ABSENCE_TYPES[i.abs.type].toLowerCase()})` : i.hol ? `blagdan, bez vožnje` : i.sched ? 'po rasporedu vozi kolega' : 'izvan rasporeda, bez vožnje';
+  return `<div class="drawer-scrim" data-act="close"></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dh">
+    <div class="row" style="justify-content:space-between;align-items:start">
+      <div><h3 id="dh">${fDay(s).replace(/^./, x => x.toUpperCase())}</h3><div class="muted small">Zadano: ${deflt}${i.future ? ' · budući dan, ulazi u projekciju' : ''}</div></div>
+      <button class="btn ghost" data-act="close" aria-label="Zatvori">✕</button>
+    </div>
+    ${i.hol ? `<div class="note" style="background:var(--red-soft)"><span class="small">${esc(i.hol)}. Ako ste ipak išli, odaberi vožnju i ona će se računati.</span></div>` : ''}
+    ${i.locked ? `<div class="note info"><span class="small">${ICONS.lock} Dan je zaključan poravnanjem od ${fDate(lastSettlement().paidOn)}. Za izmjenu poništi zadnje poravnanje.</span></div>` : `
+    <div class="opts" role="radiogroup" aria-label="Što je bilo">${OPTIONS.map(([k, t, sub]) => `<button class="opt" data-status="${k}" role="radio" aria-pressed="${d.status === k}" aria-checked="${d.status === k}">
+      <span class="pip k-${k === 'ja' ? 'me' : k === 'nismo' ? 'skip' : 'col'}">${k === 'ja' ? 'J' : k === 'nismo' ? '–' : 'K'}</span><span><span class="t">${t}</span><br><span class="s">${sub}</span></span></button>`).join('')}</div>
+    ${trip ? `<label class="field">ENC platio<select id="enc-by"><option value="vozac" ${d.encBy === 'vozac' ? 'selected' : ''}>Vozač</option><option value="me" ${d.encBy === 'me' ? 'selected' : ''}>Ja</option><option value="col" ${d.encBy === 'col' ? 'selected' : ''}>Kolega</option></select></label>` : ''}`}
+    ${c && !i.locked ? `<table class="calc" aria-label="Izračun">
+      <tr><td>Udaljenost</td><td>${dec(c.km, 1)} km</td></tr>
+      <tr><td>Potrošnja ${esc(S.cars[trip.driver].name.split(' ')[0])}</td><td>${dec(S.cars[trip.driver].cons, 1)} L/100 km</td></tr>
+      <tr><td>Gorivo, ${dec(c.liters, 3)} L × ${dec(c.fp.price, 2)} €</td><td>${eur(c.fuel)}</td></tr>
+      <tr><td>ENC, ${c.passes} × ${eur(c.pass)} <span class="muted">(${dec(c.disc * 100, 2)} %)</span></td><td>${eur(c.toll)}</td></tr>
+      <tr><td>Ukupno</td><td>${eur(c.total)}</td></tr>
+      <tr><td>Tvoj udio 50 %</td><td>${eur(c.share)}</td></tr>
+      <tr><td>Platio si</td><td>${eur(c.paidByMe)}</td></tr>
+      <tr class="total"><td>Tvoj neto</td><td>${signed(c.net)}</td></tr>
+    </table>` : i.locked && c ? `<table class="calc"><tr><td>Zamrznuti trošak</td><td>${eur(c.total)}</td></tr><tr class="total"><td>Tvoj neto</td><td>${signed(c.net)}</td></tr></table>` : '<p class="muted">Ovaj dan nema troška.</p>'}
+    ${i.locked ? '' : `<div class="row" style="margin-top:auto">
+      <button class="btn primary" data-act="save-day">Spremi</button>
+      ${i.entry ? '<button class="btn" data-act="reset-day">Vrati na zadano</button>' : ''}
+    </div>`}
+  </aside>`;
+}
+
+function settleHtml() {
+  const bal = openBalance();
+  const payer = bal >= 0 ? 'me' : 'col';
+  return `<div class="drawer-scrim" data-act="close"></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="sh">
+    <div class="row" style="justify-content:space-between;align-items:start">
+      <div><h3 id="sh">Poravnaj</h3><div class="muted small">Zaključava sve dane do ${fDate(S.today)}.</div></div>
+      <button class="btn ghost" data-act="close" aria-label="Zatvori">✕</button>
+    </div>
+    <div class="stat"><span class="l">${payer === 'me' ? 'Plaćaš kolegi' : 'Kolega plaća tebi'}</span><span class="v num" style="font-size:40px">${eur(Math.abs(bal))}</span></div>
+    <form id="settle-form" class="fields" style="grid-template-columns:1fr 1fr">
+      <label class="field">Uplaćeno, €<input id="paid" inputmode="decimal" value="${dec(Math.abs(bal), 2)}" required></label>
+      <label class="field">Datum uplate<input type="date" id="paid-on" value="${S.today}" required></label>
+      <p class="muted small" style="grid-column:1/-1;margin:0">Ako uplatiš zaokruženo, razlika prelazi u sljedeći saldo.</p>
+      <button class="btn primary" type="submit" style="grid-column:1/-1">Potvrdi uplatu</button>
+    </form>
+  </aside>`;
+}
+
+function render() {
+  document.getElementById('nav').innerHTML = navHtml();
+  document.getElementById('tabbar').innerHTML = navHtml();
+  const main = document.getElementById('main');
+  main.innerHTML = ({ pregled: pagePregled, kalendar: pageKalendar, cijene: pageCijene, poravnanja: pagePoravnanja })[ui.page]();
+  const layer = document.getElementById('layer');
+  layer.innerHTML = (ui.open ? drawerHtml() : ui.settle ? settleHtml() : '') + (ui.toast ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : '');
+}
+function toast(msg) { ui.toast = msg; render(); clearTimeout(toast.t); toast.t = setTimeout(() => { ui.toast = null; render(); }, 2200); }
+function commit(msg) { save(); msg ? toast(msg) : render(); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-open],[data-act],[data-today],[data-status],[data-month],[data-del-abs],[data-del-fuel]');
+  if (!t) return;
+  if (t.dataset.go) { ui.page = t.dataset.go; try { history.replaceState(null, '', '#' + ui.page); } catch {} window.scrollTo(0, 0); return render(); }
+  if (t.dataset.open) { ui.open = t.dataset.open; ui.draft = { status: defaultStatus(ui.open), encBy: (S.entries[ui.open] || {}).encBy || 'vozac' }; return render(); }
+  if (t.dataset.status) { ui.draft.status = t.dataset.status; return render(); }
+  if (t.dataset.month) { const d = D(ui.month + '-01'); d.setUTCMonth(d.getUTCMonth() + +t.dataset.month); ui.month = iso(d).slice(0, 7); return render(); }
+  if (t.dataset.today) { setDay(S.today, t.dataset.today, 'vozac'); return commit('Danas spremljeno'); }
+  if (t.dataset.delAbs) { S.absences.splice(+t.dataset.delAbs, 1); return commit('Odsutnost uklonjena'); }
+  if (t.dataset.delFuel) { S.fuel.splice(+t.dataset.delFuel, 1); return commit('Cijena uklonjena'); }
+  switch (t.dataset.act) {
+    case 'close': ui.open = null; ui.settle = false; return render();
+    case 'save-day': setDay(ui.open, ui.draft.status, ui.draft.encBy); ui.open = null; return commit('Dan spremljen');
+    case 'reset-day': delete S.entries[ui.open]; ui.open = null; return commit('Dan vraćen na zadano');
+    case 'settle': ui.settle = true; return render();
+    case 'accept': S.fuel.push({ from: S.today, price: S.suggestion.price, src: S.suggestion.src }); S.suggestion = null; return commit('Nova cijena vrijedi od danas');
+    case 'reject': S.suggestion = null; return commit('Prijedlog odbačen');
+    case 'undo': S.settlements.pop(); return commit('Poravnanje poništeno, dani su otključani');
+    case 'reset': S = SEED(); ui.month = S.today.slice(0, 7); return commit('Vraćen primjer');
+  }
+});
+function setDay(s, status, encBy) {
+  const i = dayInfo(s);
+  if (i.locked) return;
+  const isDefault = !i.abs && !i.hol && ((i.sched && status === 'kolega') || (!i.sched && status === 'nismo')) && encBy === 'vozac';
+  if (isDefault) delete S.entries[s]; else S.entries[s] = { status, ...(encBy !== 'vozac' ? { encBy } : {}) };
+}
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'sim-today' && t.value && t.value >= S.start) { S.today = t.value; ui.month = t.value.slice(0, 7); return commit(); }
+  if (t.id === 'enc-by') { ui.draft.encBy = t.value; return render(); }
+  if (t.id === 'cons-col' || t.id === 'cons-me') {
+    const v = parseNum(t.value); const k = t.id.slice(5);
+    if (v > 0 && v < 30) { S.cars[k].cons = v; return commit('Potrošnja spremljena'); }
+    t.value = dec(S.cars[k].cons, 1); toast('Potrošnja mora biti između 0 i 30 L/100 km');
+  }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'abs-form') {
+    const from = f.querySelector('#abs-from').value, to = f.querySelector('#abs-to').value;
+    if (from > to) return toast('Datum "od" mora biti prije datuma "do"');
+    S.absences.push({ from, to, type: f.querySelector('#abs-type').value, who: f.querySelector('#abs-who').value });
+    S.absences.sort((a, b) => a.from < b.from ? -1 : 1);
+    return commit('Odsutnost dodana');
+  }
+  if (f.id === 'fuel-form') {
+    const price = parseNum(f.querySelector('#fuel-price').value);
+    if (!(price >= 0.8 && price <= 4)) return toast('Cijena mora biti između 0,80 i 4,00 €/L');
+    S.fuel.push({ from: f.querySelector('#fuel-from').value, price: r(price, 1000), src: 'Ručni unos' });
+    return commit('Cijena dodana');
+  }
+  if (f.id === 'settle-form') {
+    const paid = parseNum(f.querySelector('#paid').value);
+    if (!(paid > 0)) return toast('Iznos mora biti veći od nule');
+    const bal = openBalance(); const payer = bal >= 0 ? 'me' : 'col';
+    const lines = openTrips().map(i => ({ date: i.s, net: i.cost.net, total: i.cost.total }));
+    const carry = r2(bal - (payer === 'me' ? paid : -paid));
+    S.settlements.push({ cutoff: S.today, paidOn: f.querySelector('#paid-on').value, paid, payer, due: bal, carry, lines });
+    ui.settle = false;
+    return commit(`Poravnano. ${carry ? 'Ostatak ' + signed(carry) + ' prelazi dalje.' : 'Saldo je nula.'}`);
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (ui.open || ui.settle)) { ui.open = null; ui.settle = false; render(); } });
+render();
+</script>

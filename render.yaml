@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: saldo-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health/readiness
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: TZ
+        value: Europe/Zagreb
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=60 -XX:+UseSerialGC -Xss512k -XX:TieredStopAtLevel=1
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: 3
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: SALDO_AUTH_USERNAME
+        sync: false
+      - key: SALDO_AUTH_PASSWORD_HASH
+        sync: false
+      - key: SALDO_AUTH_REMEMBER_ME_KEY
+        generateValue: true

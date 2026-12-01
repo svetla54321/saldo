@@ -1,0 +1,14 @@
+.idea/
+*.iml
+.vscode/
+.claude/
+
+.DS_Store
+Thumbs.db
+
+.env
+*.local
+.env.*
+!.env.example
+
+saldo-backup.sql

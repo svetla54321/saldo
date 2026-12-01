@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:${DB_PORT:5432}/saldo
+    username: ${DB_USERNAME:saldo}
+    password: ${DB_PASSWORD:saldo1234}
+  flyway:
+    clean-disabled: false
+    ignore-migration-patterns: "*:future,*:pending"
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+logging:
+  structured:
+    format:
+      console: ""
+  level:
+    com.svetlecic.saldo: debug
+
+saldo:
+  auth:
+    username: luka
+    password-hash: "$2y$10$L.DI4JyPqi04lzzV/IKRC.zi2H8DVYEZ9T7QzfYjV3TJerLgJRTuq"
+    remember-me-key: a26a6e6cc96c63e90a58423bd59b5704bb8e0f63a191077e6b383cfb6ded5915
