@@ -49,7 +49,7 @@ Ispis (počinje s `$2y$12$`) je vrijednost za `SALDO_AUTH_PASSWORD_HASH`. Aplika
    - `SALDO_AUTH_USERNAME`: npr. `luka`
    - `SALDO_AUTH_PASSWORD_HASH`: iz koraka 3
    - `SALDO_AUTH_REMEMBER_ME_KEY` Render generira sam.
-4. Prvi build traje nekoliko minuta. Gotovo je kad https://saldo-api.onrender.com/actuator/health/readiness vrati `{"status":"UP"}`.
+4. Prvi build traje nekoliko minuta. Gotovo je kad https://saldo-api-ej52.onrender.com/actuator/health/readiness vrati `{"status":"UP"}`.
 
 Ako je ime `saldo-api` zauzeto, Render da drugu adresu. Tu adresu onda upiši u `frontend/vercel.json` i pushaj.
 
@@ -66,7 +66,7 @@ Svaki push na `main` ponovo deploya i Vercel i Render.
 
 Bez ovog koraka cijena dizela se provjeri kad prvi put otvoriš aplikaciju nakon 7:30. Ako želiš da bude spremna ranije, na cron-job.org napravi posao:
 
-- URL: `https://saldo-api.onrender.com/actuator/health/readiness`
+- URL: `https://saldo-api-ej52.onrender.com/actuator/health/readiness`
 - Vrijeme: svaki dan u 7:25, vremenska zona Europe/Zagreb
 
 Poziv probudi backend, a zakazana provjera u 7:30 se onda izvede normalno.
